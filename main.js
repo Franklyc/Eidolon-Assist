@@ -1,214 +1,164 @@
-// Main JavaScript functionality for the Eidolon Assist Homepage
+(() => {
+const $ = id => document.getElementById(id);
+const page = document.body, ghost = $('ghost');
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const NS = 'http://www.w3.org/2000/svg';
+const shape = (tag, at, into) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); into.append(e); return e; };
 
-document.addEventListener('DOMContentLoaded', function() {
-    // Initialize animations and effects
-    initScrollAnimations();
-    initDemoControls();
-    initCopyButtons();
-    initSmoothScrolling();
-    initTypingAnimation();
-    createRandomFloatingElements();
-    
-    // Add parallax effect to glow orbs
-    window.addEventListener('mousemove', handleParallax);
+/* ---------- the phantom ---------- */
+const bars = Array.from({ length: 11 }, (_, i) => shape('rect', { x: 194 + i * 20, width: 10, rx: 5 }, $('bars')));
+const arcs = [0, 1, 2].flatMap(i => [-1, 1].map(side => ({ side, i, el: shape('path', {}, $('waves')) })));
+const look = { x: 0, y: 0, tx: 0, ty: 0 };
+let hearing = 0, mouth = 0, talking = false, thinking = false, blink = 0, blinkAt = 2000;
+
+function body(t) {
+  const sway = Math.sin(t / 900) * 8, feet = [];
+  for (let i = 0; i <= 5; i++) feet.push([510 - i * 84 + sway * (i % 2 ? -.6 : 1), 566 + Math.sin(t / 420 + i * 1.3) * 13]);
+  let d = 'M120 300C120 130 200 54 300 54s180 76 180 246c0 92 12 170 30 266';
+  for (let i = 0; i < 5; i++) {
+    const [x0, y0] = feet[i], [x1, y1] = feet[i + 1], up = i % 2 ? -34 : 40;
+    if (!i) d += `L${x0} ${y0}`;
+    d += `C${x0 - 22} ${y0 + up} ${x1 + 22} ${y1 + up} ${x1} ${y1}`;
+  }
+  return d + 'C108 470 120 392 120 300Z';
+}
+function draw(t) {
+  $('body').setAttribute('d', body(t));
+  ghost.style.transform = `translateY(${Math.sin(t / 1100) * 12}px) rotate(${Math.sin(t / 1700) * 1.6 + look.x * .1}deg)`;
+  look.x += (look.tx - look.x) * .12; look.y += (look.ty - look.y) * .12;
+  const up = thinking ? -26 : 0;
+  if (t > blinkAt) { blink = 1; blinkAt = t + 1800 + Math.random() * 3600; }
+  blink = Math.max(0, blink - .09);
+  const lid = 1 - Math.sin(Math.min(1, blink) * Math.PI) * .94, wide = 1 + hearing * .16;
+  for (const [id, cx] of [['eyeL', 238], ['eyeR', 362]])
+    $(id).setAttribute('transform', `translate(${look.x} ${look.y + up}) translate(${cx} 258) scale(${wide} ${wide * lid}) translate(${-cx} -258)`);
+  mouth += ((talking ? 10 + Math.abs(Math.sin(t / 90)) * 26 * loud : thinking ? 3 : 7) - mouth) * .4;
+  $('mouth').setAttribute('ry', mouth);
+  $('mouth').setAttribute('transform', `translate(${look.x * .8} ${look.y * .8 + up * .6})`);
+  hearing += ((page.classList.contains('hear') ? 1 : 0) - hearing) * .15;
+  bars.forEach((b, i) => {
+    const h = hearing * (14 + Math.abs(Math.sin(t / 130 + i * 1.9) * Math.sin(t / 310 + i)) * 74);
+    b.setAttribute('height', h); b.setAttribute('y', 452 - h / 2);
+  });
+  arcs.forEach(({ side, i, el }) => {
+    const p = 1 - ((t / 900 + i / 3) % 1), x = 300 + side * (200 + p * 120), r = 30 + p * 60;
+    el.setAttribute('d', `M${x} ${270 - r}q${side * r * .8} ${r} 0 ${r * 2}`);
+    el.setAttribute('opacity', hearing * Math.sin(p * Math.PI));
+  });
+  const peek = document.querySelector('.look');
+  peek.setAttribute('transform', `translate(${look.x} ${look.y})`);
+}
+addEventListener('pointermove', e => {
+  const r = ghost.getBoundingClientRect();
+  look.tx = Math.max(-20, Math.min(20, (e.clientX - r.left - r.width / 2) / 22));
+  look.ty = Math.max(-18, Math.min(18, (e.clientY - r.top - r.height * .4) / 22));
 });
 
-// Apply fade-in animations when elements come into view
-function initScrollAnimations() {
-    const fadeElements = document.querySelectorAll('.feature-card, .section-title, .hero-content, .hero-image, .demo-container, .requirements-container, .about');
-    
-    // Create intersection observer
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('fade-in');
-                // Unobserve after animation is applied
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.15 });
-    
-    // Observe all elements
-    fadeElements.forEach(element => {
-        observer.observe(element);
-    });
-}
+/* ---------- what the keys do ---------- */
+const clock = zone => new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: zone }).format(new Date());
+const days = () => { const n = new Date(); return Math.ceil((new Date(n.getFullYear() + 1, 0, 1) - n) / 864e5); };
+const heard = [
+  ['Are you a ghost?', () => ['An eidolon, technically.', 'It’s Greek for phantom.', 'So yes.']],
+  ['What time is it in Tokyo?', () => [`It’s ${clock('Asia/Tokyo')} in Tokyo.`]],
+  ['How long until New Year?', () => { const d = days(); return [`${d} ${d === 1 ? 'day' : 'days'}.`, 'I’ll be around.']; }]
+];
+const seen = ['What’s on my screen?', () => ['That’s me.', 'I’m the white one.']];
+let turn = 0, run = 0;
+const wait = ms => new Promise(r => setTimeout(r, still ? 0 : ms));
+const cls = (name, on) => page.classList.toggle(name, on);
 
-// Handle demo section controls to show different steps
-function initDemoControls() {
-    const demoControls = document.querySelectorAll('.demo-control');
-    const demoSteps = document.querySelectorAll('.demo-step');
-    
-    demoControls.forEach(control => {
-        control.addEventListener('click', () => {
-            // Get step number
-            const stepNumber = control.getAttribute('data-step');
-            
-            // Remove active class from all controls and steps
-            demoControls.forEach(c => c.classList.remove('active'));
-            demoSteps.forEach(s => s.classList.remove('active'));
-            
-            // Add active class to current control and step
-            control.classList.add('active');
-            document.querySelector(`.step${stepNumber}`).classList.add('active');
-        });
-    });
-}
-
-// Initialize code copy buttons
-function initCopyButtons() {
-    const copyButtons = document.querySelectorAll('.copy-btn');
-    
-    copyButtons.forEach(button => {
-        button.addEventListener('click', () => {
-            // Find the closest code block
-            const codeBlock = button.closest('.code-block');
-            const codeText = codeBlock.querySelector('code').innerText;
-            
-            // Copy to clipboard
-            navigator.clipboard.writeText(codeText).then(() => {
-                // Show copied feedback
-                const originalIcon = button.innerHTML;
-                button.innerHTML = '<i class="fas fa-check"></i>';
-                
-                // Reset after 2 seconds
-                setTimeout(() => {
-                    button.innerHTML = originalIcon;
-                }, 2000);
-            });
-        });
-    });
-}
-
-// Add smooth scrolling for anchor links
-function initSmoothScrolling() {
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            e.preventDefault();
-            
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                window.scrollTo({
-                    top: target.offsetTop - 100,
-                    behavior: 'smooth'
-                });
-            }
-        });
-    });
-}
-
-// Parallax effect for glow orbs
-function handleParallax(e) {
-    const glowOrbs = document.querySelectorAll('.glow-orb');
-    
-    glowOrbs.forEach((orb, index) => {
-        // Different movement amount for each orb
-        const moveX = (e.clientX - window.innerWidth / 2) * (0.01 + index * 0.005);
-        const moveY = (e.clientY - window.innerHeight / 2) * (0.01 + index * 0.005);
-        
-        // Apply transform with existing animation
-        orb.style.transform = `translate(${moveX}px, ${moveY}px)`;
-    });
-}
-
-// Generate dynamic text typing animation for assistant bubble
-function initTypingAnimation() {
-    const assistantBubble = document.querySelector('.chat-bubble.assistant');
-    const typingAnimation = assistantBubble.querySelector('.typing-animation');
-    
-    // Wait 3 seconds then replace typing animation with text
-    setTimeout(() => {
-        // Create text response
-        const textResponse = document.createElement('span');
-        textResponse.textContent = '';
-        const finalText = "I can see a consistent upward trend in the Q3 data. The graph shows a 27% increase in user engagement compared to Q2.";
-        
-        // Replace typing animation with text
-        assistantBubble.innerHTML = '';
-        assistantBubble.appendChild(textResponse);
-        
-        // Animate text appearance letter by letter
-        let i = 0;
-        const typeInterval = setInterval(() => {
-            if (i < finalText.length) {
-                textResponse.textContent += finalText.charAt(i);
-                i++;
-            } else {
-                clearInterval(typeInterval);
-            }
-        }, 30);
-    }, 3000);
-}
-
-// Create additional floating elements in the background for visual interest
-function createRandomFloatingElements() {
-    const container = document.createElement('div');
-    container.className = 'floating-elements';
-    container.style.cssText = `
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
-        z-index: 1;
-        overflow: hidden;
-    `;
-    
-    // Add to body
-    document.body.appendChild(container);
-    
-    // Create 12 random elements
-    for (let i = 0; i < 12; i++) {
-        const element = document.createElement('div');
-        const size = Math.random() * 40 + 10; // 10-50px
-        const posX = Math.random() * 100; // 0-100%
-        const posY = Math.random() * 100; // 0-100%
-        const duration = Math.random() * 30 + 20; // 20-50s
-        const delay = Math.random() * -30; // -30-0s
-        
-        // Random shape (circle or rounded square)
-        const borderRadius = Math.random() > 0.5 ? '50%' : '20%';
-        
-        // Random gradient from our color palette
-        const gradients = [
-            'linear-gradient(135deg, rgba(74, 134, 232, 0.2), rgba(108, 92, 231, 0.1))',
-            'linear-gradient(135deg, rgba(108, 92, 231, 0.2), rgba(0, 210, 211, 0.1))',
-            'linear-gradient(135deg, rgba(0, 210, 211, 0.2), rgba(74, 134, 232, 0.1))'
-        ];
-        
-        element.style.cssText = `
-            position: absolute;
-            top: ${posY}%;
-            left: ${posX}%;
-            width: ${size}px;
-            height: ${size}px;
-            border-radius: ${borderRadius};
-            background: ${gradients[i % gradients.length]};
-            opacity: 0.3;
-            filter: blur(2px);
-            animation: floatRandom ${duration}s infinite ease-in-out ${delay}s;
-        `;
-        
-        container.appendChild(element);
+function hush() { run++; talking = thinking = false; cls('talk', false); }
+async function speak([question, answer]) {
+  const me = ++run;
+  const box = $('say'), q = document.createElement('em'), a = document.createElement('span');
+  q.textContent = question; box.replaceChildren(q, a);
+  a.hidden = true; cls('talk', true);
+  thinking = true;
+  await wait(1100);
+  if (me !== run) return;
+  thinking = false; a.hidden = false;
+  for (const sentence of answer()) {
+    talking = true;
+    for (let i = 1; i <= sentence.length; i++) {
+      a.textContent = sentence.slice(0, i);
+      await wait(42 / rate);
+      if (me !== run) return;
     }
-    
-    // Add keyframes for random floating
-    const style = document.createElement('style');
-    style.textContent = `
-        @keyframes floatRandom {
-            0%, 100% { transform: translate(0, 0) rotate(0deg); }
-            25% { transform: translate(${randomRange(-100, 100)}px, ${randomRange(-100, 100)}px) rotate(${randomRange(-90, 90)}deg); }
-            50% { transform: translate(${randomRange(-100, 100)}px, ${randomRange(-100, 100)}px) rotate(${randomRange(-180, 180)}deg); }
-            75% { transform: translate(${randomRange(-100, 100)}px, ${randomRange(-100, 100)}px) rotate(${randomRange(-90, 90)}deg); }
-        }
-    `;
-    
-    document.head.appendChild(style);
+    talking = false;
+    await wait(1150);
+    if (me !== run) return;
+  }
+  await wait(1600);
+  if (me === run) hush();
 }
+const no = () => { const s = $('stage'); s.classList.remove('no'); void s.offsetWidth; s.classList.add('no'); };
+const act = {
+  '[': () => { hush(); cls('hear', true); },
+  ']': () => {
+    if (!page.classList.contains('hear')) return no();
+    cls('hear', false);
+    speak(page.classList.contains('photo') ? seen : heard[turn++ % heard.length]);
+  },
+  p: () => {
+    cls('drop', false); cls('snap', false); void page.offsetWidth; cls('snap', true);
+    setTimeout(() => { blink = 1; cls('photo', true); }, 260);
+    setTimeout(() => cls('snap', false), 800);
+  },
+  '\\': () => {
+    if (!page.classList.contains('photo')) return no();
+    cls('drop', true); cls('photo', false);
+    setTimeout(() => cls('drop', false), 700);
+  },
+  "'": () => page.classList.contains('talk') ? hush() : no()
+};
+const press = key => {
+  const b = [...document.querySelectorAll('#keys button')].find(b => b.dataset.key === key);
+  b.classList.add('down'); setTimeout(() => b.classList.remove('down'), 140);
+  act[key]();
+};
+document.querySelectorAll('#keys button').forEach(b => b.onclick = () => press(b.dataset.key));
+addEventListener('keydown', e => {
+  const key = e.key.toLowerCase();
+  if (!act[key] || e.repeat || e.altKey || e.metaKey) return;
+  // With Ctrl, as in the app. Bare keys work too, for browsers that keep Ctrl+P to themselves.
+  e.preventDefault(); press(key);
+});
 
-// Helper function for random range
-function randomRange(min, max) {
-    return Math.floor(Math.random() * (max - min + 1)) + min;
+/* ---------- speed and volume, on a line that keeps talking ---------- */
+let rate = 1, loud = .7;
+const line = $('line');
+line.replaceChildren(...line.textContent.split(/(?<= )/).map(w => { const s = document.createElement('span'); s.textContent = w; return s; }));
+const spans = [...line.children];
+function tune() {
+  const s = +$('speed').value, v = +$('volume').value;
+  rate = 1 + s / 100; loud = v / 70;
+  $('speed-out').textContent = (s > 0 ? '+' : '') + s + '%';
+  $('volume-out').textContent = v + '%';
+  // Loudness you can see
+  line.style.fontSize = `calc(clamp(34px,5vw,84px)*${.5 + v / 100 * .72})`;
 }
+$('speed').oninput = $('volume').oninput = tune; tune();
+let at = 0;
+(function read() {
+  spans.forEach((s, i) => s.classList.toggle('on', still || i < at));
+  at = at > spans.length + 3 ? 0 : at + 1;
+  if (!still) setTimeout(read, 330 / rate);
+})();
 
+/* ---------- install ---------- */
+let withTool = 'uv ';
+const code = () => `git clone https://github.com/Franklyc/Eidolon-Assist.git\ncd Eidolon-Assist\n${withTool}pip install -e .\npython eidolon_assist.py`;
+$('code').textContent = code();
+document.querySelectorAll('#term [role=radio]').forEach(b => b.onclick = () => {
+  withTool = b.dataset.with; $('code').textContent = code();
+  document.querySelectorAll('#term [role=radio]').forEach(o => o.setAttribute('aria-checked', o === b));
+});
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(code()); $('copy').textContent = 'Copied'; }
+  catch { getSelection().selectAllChildren($('code')); }
+  setTimeout(() => $('copy').textContent = 'Copy', 1500);
+};
+
+if (still) { const once = () => draw(0); once(); setInterval(once, 120); }
+else (function frame(t) { draw(t); requestAnimationFrame(frame); })(0);
+})();

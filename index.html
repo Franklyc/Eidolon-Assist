@@ -1,291 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eidolon Assist - Modern Voice & Vision Assistant</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eidolon Assist</title>
+<meta name="theme-color" content="#c8b4ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231d1038' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23fff' d='M6 27V14a10 10 0 0 1 20 0v13l-3.3-3-3.4 3-3.3-3-3.3 3-3.4-3z'/%3E%3Cpath d='M12 11v5M20 11v5' stroke='%231d1038' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Onest:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <!-- Particle Background -->
-    <div id="particles-js"></div>
-    
-    <!-- Glowing Orbs -->
-    <div class="glow-container">
-        <div class="glow-orb glow-purple"></div>
-        <div class="glow-orb glow-blue"></div>
-        <div class="glow-orb glow-teal"></div>
-    </div>
-    
-    <!-- Animated Background Shapes -->
-    <div class="shapes">
-        <div class="shape shape1"></div>
-        <div class="shape shape2"></div>
-        <div class="shape shape3"></div>
-        <div class="shape shape4"></div>
-    </div>
-    
-    <!-- Main Content -->
-    <div class="container">
-        <header>
-            <div class="logo-container">
-                <div class="logo-glow"></div>
-                <h1 class="logo">Eidolon<span>Assist</span></h1>
-            </div>
-            <nav>
-                <ul>
-                    <li><a href="#features" class="nav-link">Features</a></li>
-                    <li><a href="#demo" class="nav-link">Demo</a></li>
-                    <li><a href="#download" class="nav-link">Download</a></li>
-                    <li><a href="#about" class="nav-link">About</a></li>
-                </ul>
-            </nav>
-        </header>
+<section id="stage">
+  <a id="github" href="https://github.com/Franklyc/Eidolon-Assist">GitHub</a>
+  <h1><span>Eidolon</span><span>Assist</span></h1>
+  <p id="say" aria-live="polite"></p>
+  <svg id="ghost" viewBox="0 0 600 640" aria-hidden="true">
+    <g id="waves" fill="none" stroke="#1d1038" stroke-width="9" stroke-linecap="round"></g>
+    <path id="body" fill="#fff"/>
+    <g id="photo">
+      <path fill="#1d1038" d="M218 392h164v116H218z"/><path fill="#c8b4ff" d="M226 400h148v100H226z"/>
+      <path fill="#fff" d="M272 500v-42a28 28 0 0 1 56 0v42l-9-7-10 7-9-7-9 7-10-7z"/><path d="M290 452v9M310 452v9" stroke="#1d1038" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <g id="bars" fill="#ff3d63"></g>
+    <g id="eyes"><g id="eyeL"><ellipse cx="238" cy="258" rx="27" ry="41" fill="#1d1038"/><circle cx="247" cy="241" r="9" fill="#fff"/></g><g id="eyeR"><ellipse cx="362" cy="258" rx="27" ry="41" fill="#1d1038"/><circle cx="371" cy="241" r="9" fill="#fff"/></g></g>
+    <ellipse id="mouth" cx="300" cy="332" rx="17" ry="6" fill="#1d1038"/>
+    <path id="handL" fill="#fff" d="M96 396c-34-6-62 8-58 32 4 22 40 24 66 4z"/><path id="handR" fill="#fff" d="M504 396c34-6 62 8 58 32-4 22-40 24-66 4z"/>
+  </svg>
+  <div id="finder"><i></i><i></i><i></i><i></i></div>
+  <div id="keys">
+    <button type="button" data-key="["><kbd>Ctrl</kbd><kbd>[</kbd><span>Record</span></button>
+    <button type="button" data-key="]"><kbd>Ctrl</kbd><kbd>]</kbd><span>Stop and ask</span></button>
+    <button type="button" data-key="p"><kbd>Ctrl</kbd><kbd>P</kbd><span>Screenshot</span></button>
+    <button type="button" data-key="\"><kbd>Ctrl</kbd><kbd>\</kbd><span>Drop screenshot</span></button>
+    <button type="button" data-key="'"><kbd>Ctrl</kbd><kbd>'</kbd><span>Stop speech</span></button>
+  </div>
+</section>
 
-        <main>
-            <section class="hero">
-                <div class="hero-content">
-                    <h1 class="animated-text">Your AI Assistant with Voice & Vision</h1>
-                    <p class="subtitle">A sleek, modern interface with powerful capabilities powered by advanced AI models</p>
-                    <div class="hero-buttons">
-                        <a href="#download" class="btn btn-primary">
-                            <i class="fas fa-download"></i> Download Now
-                        </a>
-                        <a href="#features" class="btn btn-secondary">
-                            <i class="fas fa-info-circle"></i> Learn More
-                        </a>
-                    </div>
-                </div>
-                <div class="hero-image">
-                    <div class="app-preview">
-                        <div class="screen-mock">
-                            <div class="screen-content">
-                                <div class="chat-mock">
-                                    <div class="chat-bubble user">Take a screenshot of this chart and explain the trends</div>
-                                    <div class="chat-bubble assistant">
-                                        <div class="typing-animation">
-                                            <span></span>
-                                            <span></span>
-                                            <span></span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="controls-mock">
-                                    <div class="control-button"></div>
-                                    <div class="control-button"></div>
-                                    <div class="control-button"></div>
-                                </div>
-                            </div>
-                            <div class="screen-reflection"></div>
-                        </div>
-                    </div>
-                </div>
-            </section>
+<section id="anatomy">
+  <svg viewBox="0 0 720 800" role="img" aria-label="Inside Eidolon Assist: Groq Whisper listens, any OpenAI-compatible model thinks, Edge TTS speaks, screenshots sit in the belly, conversation history in the tail">
+    <path fill="#fff" opacity=".13" stroke="#fff" stroke-width="5" d="M180 330C180 160 262 84 360 84s180 76 180 246c0 90 8 190 26 330-26 34-58 34-76 2-20 40-56 42-78 6-22 38-80 38-104 0-22 36-58 34-78-6-18 32-50 32-76-2 18-140 26-240 26-330z"/>
+    <g fill="none" stroke="#ff5c7d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M296 150c-26-6-44 16-34 36-24 8-24 42 2 48-4 24 30 38 48 20 14 16 42 14 48 0 6 14 34 16 48 0 18 18 52 4 48-20 26-6 26-40 2-48 10-20-8-42-34-36-10-22-44-24-64-6-20-18-54-16-64 6zM360 146v106M300 186c14-6 26 0 28 14M420 186c-14-6-26 0-28 14M298 226c10 6 24 4 30-6M422 226c-10 6-24 4-30-6"/>
+      <path d="M200 300c-26-18-58 4-50 34 4 16 22 18 24 36 2 20 26 20 30 2M178 322c-8-4-18 2-16 14"/>
+      <path d="M520 300c26-18 58 4 50 34-4 16-22 18-24 36-2 20-26 20-30 2M542 322c8-4 18 2 16 14"/>
+      <path d="M306 388h14l10-24 14 52 14-70 14 66 12-36 10 12h14"/>
+      <path d="M284 470h152v104H284zM284 552l42-38 32 26 28-20 50 40"/><circle cx="400" cy="500" r="9"/>
+      <path d="M268 622h74v34h-52l-14 14v-14h-8zM378 622h74v34h-8v14l-14-14h-52z"/>
+    </g>
+    <g fill="none" stroke="#fff" stroke-width="3">
+      <path d="M432 180h90V96h28"/><path d="M148 330H96v-56"/><path d="M412 390h196v-14"/><path d="M280 520H112v14"/><path d="M456 646h140v30"/>
+    </g>
+    <g class="tag">
+      <text x="558" y="88">Gemini</text><text x="558" y="120">Deepseek</text><text x="558" y="152">GPT</text>
+      <text x="24" y="226">Groq</text><text x="24" y="258">Whisper</text>
+      <text x="602" y="364" text-anchor="middle">Edge TTS</text>
+      <text x="24" y="566">Screenshot</text>
+      <text x="590" y="708" text-anchor="middle">History</text>
+    </g>
+  </svg>
+  <div id="tune">
+    <p id="line">I speak each sentence as it is written.</p>
+    <label>Speed<input id="speed" type="range" min="-50" max="50" value="0"><output id="speed-out"></output></label>
+    <label>Volume<input id="volume" type="range" min="0" max="100" value="70"><output id="volume-out"></output></label>
+  </div>
+</section>
 
-            <section id="features" class="features">
-                <h2 class="section-title">Powerful <span class="highlight">Features</span></h2>
-                
-                <div class="feature-grid">
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="fas fa-microphone"></i>
-                            <div class="pulse-ring"></div>
-                        </div>
-                        <h3>Voice Commands</h3>
-                        <p>Speak naturally with customizable hotkeys to control recording</p>
-                    </div>
-                    
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="fas fa-camera"></i>
-                            <div class="pulse-ring"></div>
-                        </div>
-                        <h3>Image Analysis</h3>
-                        <p>Capture and analyze screenshots with powerful image recognition</p>
-                    </div>
-                    
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="fas fa-volume-up"></i>
-                            <div class="pulse-ring"></div>
-                        </div>
-                        <h3>Natural Speech</h3>
-                        <p>High-quality text-to-speech with customizable voices</p>
-                    </div>
-                    
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="fas fa-sliders-h"></i>
-                            <div class="pulse-ring"></div>
-                        </div>
-                        <h3>Customizable</h3>
-                        <p>Configure API keys, models, voices, hotkeys and more</p>
-                    </div>
-                    
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="fas fa-brain"></i>
-                            <div class="pulse-ring"></div>
-                        </div>
-                        <h3>AI-Powered</h3>
-                        <p>Compatible with leading language models for intelligent responses</p>
-                    </div>
-                    
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="fas fa-history"></i>
-                            <div class="pulse-ring"></div>
-                        </div>
-                        <h3>Conversation History</h3>
-                        <p>Keep track of your interactions and start new conversations anytime</p>
-                    </div>
-                </div>
-            </section>
-
-            <section id="demo" class="demo">
-                <div class="demo-container">
-                    <h2 class="section-title">See It In <span class="highlight">Action</span></h2>
-                    
-                    <div class="demo-wrapper">
-                        <div class="demo-screen">
-                            <div class="demo-animation">
-                                <!-- Animation will be handled by CSS -->
-                                <div class="demo-step step1 active">
-                                    <div class="step-content">
-                                        <div class="record-animation"></div>
-                                        <p>Speak or type your query</p>
-                                    </div>
-                                </div>
-                                <div class="demo-step step2">
-                                    <div class="step-content">
-                                        <div class="process-animation"></div>
-                                        <p>AI processes your request</p>
-                                    </div>
-                                </div>
-                                <div class="demo-step step3">
-                                    <div class="step-content">
-                                        <div class="response-animation"></div>
-                                        <p>Get intelligent responses</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="demo-text">
-                            <div class="demo-controls">
-                                <button class="demo-control active" data-step="1">1. Ask</button>
-                                <button class="demo-control" data-step="2">2. Process</button>
-                                <button class="demo-control" data-step="3">3. Respond</button>
-                            </div>
-                            <p class="demo-description">
-                                Experience the seamless interaction flow of Eidolon Assist. 
-                                Simply speak your query with a hotkey, or type directly into the interface. 
-                                The assistant processes your request with state-of-the-art AI models
-                                and responds both visually and with natural-sounding speech.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section id="download" class="download">
-                <h2 class="section-title">Ready to <span class="highlight">Experience</span> It?</h2>
-                
-                <div class="requirements-container">
-                    <div class="requirements">
-                        <h3>Requirements</h3>
-                        <ul>
-                            <li><i class="fab fa-python"></i> Python 3.12+</li>
-                            <li><i class="fas fa-box"></i> PyQt6</li>
-                            <li><i class="fas fa-key"></i> Groq API key (for Whisper transcription)</li>
-                            <li><i class="fas fa-key"></i> OpenAI-compatible API key (for AI responses)</li>
-                        </ul>
-                    </div>
-                    
-                    <div class="install-steps">
-                        <h3>Installation</h3>
-                        <div class="code-block">
-                            <code>
-                                <span class="comment"># Clone the repository</span>
-                                git clone https://github.com/franklyc/eidolon-assist.git
-                                <br><br>
-                                <span class="comment"># Install dependencies with uv (recommended)</span>
-                                uv pip install -e .
-                                <br><br>
-                                <span class="comment"># Or alternatively with pip</span>
-                                pip install -e .
-                                <br><br>
-                                <span class="comment"># Run the application</span>
-                                python eidolon_assist.py
-                            </code>
-                            <button class="copy-btn" title="Copy to clipboard">
-                                <i class="fas fa-copy"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="download-buttons">
-                    <a href="https://github.com/franklyc/eidolon-assist" class="btn btn-primary btn-large">
-                        <i class="fab fa-github"></i> GitHub Repository
-                    </a>
-                </div>
-            </section>
-            
-            <section id="about" class="about">
-                <h2 class="section-title">About <span class="highlight">Eidolon Assist</span></h2>
-                
-                <div class="about-content">
-                    <p>
-                        Eidolon Assist is a personal assistant application designed to provide a modern, seamless interface for 
-                        interacting with advanced AI models. Combining voice, text, and image capabilities in a elegant UI with 
-                        rounded corners, gradients, and blur effects.
-                    </p>
-                    <p>
-                        Built with Python and PyQt6, this open-source project aims to make AI interaction more accessible and 
-                        natural. The application supports various language models and can be customized to fit your specific needs.
-                    </p>
-                </div>
-            </section>
-        </main>
-
-        <footer>
-            <div class="footer-content">
-                <div class="footer-logo">
-                    <h2>Eidolon<span>Assist</span></h2>
-                    <p>Modern Voice & Vision Assistant</p>
-                </div>
-                <div class="footer-links">
-                    <h3>Links</h3>
-                    <ul>
-                        <li><a href="#features">Features</a></li>
-                        <li><a href="#demo">Demo</a></li>
-                        <li><a href="#download">Download</a></li>
-                        <li><a href="#about">About</a></li>
-                    </ul>
-                </div>
-                <div class="footer-social">
-                    <h3>Connect</h3>
-                    <div class="social-icons">
-                        <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
-                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
-                        <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>© 2025 Eidolon Assist. All rights reserved.</p>
-            </div>
-        </footer>
-    </div>
-
-    <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-    <script src="particles.js"></script>
-    <script src="main.js"></script>
+<section id="install">
+  <ul><li>Python 3.12+</li><li>PyQt6</li><li>Groq API key</li><li>OpenAI-compatible API key</li></ul>
+  <div id="term">
+    <div role="radiogroup" aria-label="Installer"><button type="button" role="radio" aria-checked="true" data-with="uv ">uv</button><button type="button" role="radio" aria-checked="false" data-with="">pip</button></div>
+    <pre id="code"></pre>
+    <button type="button" id="copy">Copy</button>
+  </div>
+  <a id="get" href="https://github.com/Franklyc/Eidolon-Assist">GitHub</a>
+  <svg id="peek" viewBox="0 0 600 220" aria-hidden="true"><path fill="#fff" d="M120 220C124 90 204 20 300 20s176 70 180 200z"/><g class="look"><ellipse cx="240" cy="150" rx="24" ry="36" fill="#1d1038"/><circle cx="248" cy="136" r="8" fill="#fff"/><ellipse cx="360" cy="150" rx="24" ry="36" fill="#1d1038"/><circle cx="368" cy="136" r="8" fill="#fff"/></g></svg>
+</section>
+<script src="main.js"></script>
 </body>
 </html>
-

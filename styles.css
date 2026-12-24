@@ -9,7 +9,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #stage{position:relative;height:100svh;min-height:600px;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto}
 #github{position:absolute;right:var(--pad);top:14px;z-index:4;min-height:44px;display:grid;place-items:center}
 h1{position:absolute;inset:0;margin:0;font:400 clamp(76px,min(22.6vw,40svh),48svh)/.86 var(--big);letter-spacing:-.045em;display:grid;align-content:start;padding:clamp(24px,3svh,40px) calc(var(--pad) - .04em);transition:opacity .35s}
-h1 span+span{justify-self:end}
+h1 span+span{justify-self:end;margin-right:.05em}
 #ghost{position:absolute;left:50%;top:47%;height:min(74svh,118vw);aspect-ratio:600/640;translate:-50% -50%;overflow:visible;z-index:1;pointer-events:none}
 #body{opacity:.88}
 #photo{opacity:0;transform:translateY(-60px) scale(.6);transform-origin:300px 450px;transition:transform .45s cubic-bezier(.2,1.5,.4,1),opacity .2s}
@@ -43,7 +43,7 @@ kbd+kbd{font:400 30px/1 var(--big);place-items:center}
 #anatomy>svg{width:100%;max-height:96svh;display:block;overflow:visible}
 .tag text{font:700 27px/1 Onest,sans-serif;fill:#fff}
 #tune{display:grid;gap:30px}
-#line{margin:0;font:400 clamp(34px,5vw,84px)/1.02 var(--big);letter-spacing:-.035em;height:1.1em;font-size:clamp(90px,15vw,240px);display:flex;align-items:flex-end;white-space:nowrap}
+#line{margin:0;font:400 clamp(34px,5vw,84px)/1.02 var(--big);letter-spacing:-.01em;height:1.1em;font-size:clamp(90px,14.2vw,230px);display:flex;align-items:flex-end;white-space:nowrap}
 #line span{display:block;transform-origin:50% 88%;transform:scaleY(.12);transition:transform .16s cubic-bezier(.2,1.6,.4,1)}#line span.on{transform:scaleY(var(--loud,1))}
 #tune label{display:grid;grid-template-columns:5em 1fr 3.6em;align-items:center;gap:12px;font-size:19px}
 #tune output{text-align:right;font-variant-numeric:tabular-nums}
@@ -74,7 +74,7 @@ pre{grid-column:1/-1;margin:0;font:500 clamp(14px,1.25vw,19px)/1.9 ui-monospace,
   #keys span{min-height:2.4em}
   #anatomy,#install{grid-template-columns:minmax(0,1fr)}
   #anatomy{padding-block:30px 48px;gap:30px}
-  #line{font-size:27vw}
+  #line{font-size:32vw}
   #term{order:2}#get{order:3}#peek{order:4}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

@@ -128,7 +128,7 @@ addEventListener('keydown', e => {
 /* ---------- speed and volume, on a line that keeps talking ---------- */
 let rate = 1, loud = .7;
 const line = $('line');
-line.replaceChildren(...'Boooo'.split('').map(w => { const s = document.createElement('span'); s.textContent = w; return s; }));
+line.replaceChildren(...'Booo'.split('').map(w => { const s = document.createElement('span'); s.textContent = w; return s; }));
 const spans = [...line.children];
 function tune() {
   const s = +$('speed').value, v = +$('volume').value;

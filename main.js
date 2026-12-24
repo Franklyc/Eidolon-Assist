@@ -14,13 +14,14 @@ let hearing = 0, mouth = 0, talking = false, thinking = false, blink = 0, blinkA
 function body(t) {
   const sway = Math.sin(t / 900) * 8, feet = [];
   for (let i = 0; i <= 5; i++) feet.push([510 - i * 84 + sway * (i % 2 ? -.6 : 1), 566 + Math.sin(t / 420 + i * 1.3) * 13]);
-  let d = 'M120 300C120 130 200 54 300 54s180 76 180 246c0 92 12 170 30 266';
+  const [sx, sy] = feet[0];
+  let d = `M120 300C120 130 200 54 300 54S480 130 480 300C480 392 ${sx - 14} ${sy - 90} ${sx} ${sy}`;
   for (let i = 0; i < 5; i++) {
     const [x0, y0] = feet[i], [x1, y1] = feet[i + 1], up = i % 2 ? -34 : 40;
-    if (!i) d += `L${x0} ${y0}`;
     d += `C${x0 - 22} ${y0 + up} ${x1 + 22} ${y1 + up} ${x1} ${y1}`;
   }
-  return d + 'C108 470 120 392 120 300Z';
+  const [x, y] = feet[5];
+  return `${d}C${x + 14} ${y - 90} 120 392 120 300Z`;
 }
 function draw(t) {
   $('body').setAttribute('d', body(t));
@@ -127,7 +128,7 @@ addEventListener('keydown', e => {
 /* ---------- speed and volume, on a line that keeps talking ---------- */
 let rate = 1, loud = .7;
 const line = $('line');
-line.replaceChildren(...line.textContent.split(/(?<= )/).map(w => { const s = document.createElement('span'); s.textContent = w; return s; }));
+line.replaceChildren(...'Boooo'.split('').map(w => { const s = document.createElement('span'); s.textContent = w; return s; }));
 const spans = [...line.children];
 function tune() {
   const s = +$('speed').value, v = +$('volume').value;
@@ -135,14 +136,14 @@ function tune() {
   $('speed-out').textContent = (s > 0 ? '+' : '') + s + '%';
   $('volume-out').textContent = v + '%';
   // Loudness you can see
-  line.style.fontSize = `calc(clamp(34px,5vw,84px)*${.5 + v / 100 * .72})`;
+  line.style.setProperty('--loud', .12 + v / 100 * 1.05);
 }
 $('speed').oninput = $('volume').oninput = tune; tune();
 let at = 0;
 (function read() {
   spans.forEach((s, i) => s.classList.toggle('on', still || i < at));
   at = at > spans.length + 3 ? 0 : at + 1;
-  if (!still) setTimeout(read, 330 / rate);
+  if (!still) setTimeout(read, 190 / rate);
 })();
 
 /* ---------- install ---------- */

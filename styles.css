@@ -66,9 +66,9 @@ pre{grid-column:1/-1;margin:0;font:500 clamp(14px,1.25vw,19px)/1.9 ui-monospace,
 #peek{grid-column:1/-1;width:min(56vw,460px);justify-self:end;display:block;margin-top:-8vw}
 
 @media(max-width:760px){
-  h1{font-size:min(22.4vw,20svh);line-height:.9;padding-top:62px}
+  h1{font-size:min(21.6vw,20svh);line-height:.9;padding-top:62px}
   h1 span+span{justify-self:start}
-  #ghost{top:50%;height:min(56svh,112vw)}
+  #ghost{top:47.5%;height:min(60svh,120vw)}
   #keys{gap:8px 6px;flex-wrap:nowrap}
   #keys button{grid-template-columns:1fr;font-size:13px;line-height:1.2;align-content:start}
   #keys kbd:first-child{display:none}

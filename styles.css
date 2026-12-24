@@ -17,7 +17,9 @@ h1 span+span{justify-self:end;margin-right:.05em}
 .drop #photo{opacity:0;transform:translateY(380px) rotate(28deg);transition:transform .6s cubic-bezier(.5,0,.9,.4),opacity .1s .5s}
 #say{position:relative;z-index:2;margin:0;align-self:end;padding:0 var(--pad) clamp(12px,2.4svh,28px);font:400 clamp(27px,4.4vw,72px)/1.06 var(--big);letter-spacing:-.03em;text-align:left;max-width:16em;opacity:0;text-wrap:balance}
 #say em{font-style:normal;display:block;font:700 clamp(17px,1.5vw,24px)/1.3 Onest,sans-serif;letter-spacing:0;margin-bottom:.4em}
-#say span{background:var(--ink);color:#fff;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:.02em .16em .08em}
+#say span{display:inline-block;background:var(--ink);color:#fff;padding:.12em .2em .2em}
+#say span[hidden]{display:none}
+.photo #bars{opacity:0}
 .talk #say{opacity:1}
 .talk h1{opacity:.13}
 
